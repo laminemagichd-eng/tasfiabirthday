@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🎉 Happy Birthday Hasna 🎉</title>
+  <!-- Google Font: Dancing Script (elegant handwritten) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(145deg, #fce4ec, #f3d4e8, #e8d5f5, #f9e0f0);
+      background-size: 400% 400%;
+      animation: gradientShift 18s ease infinite;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* main card – soft glassmorphism */
+    .birthday-card {
+      max-width: 780px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      background: rgba(255, 245, 250, 0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 60px 20px 60px 20px;
+      box-shadow: 0 20px 50px rgba(200, 120, 180, 0.25), 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      border: 1px solid rgba(255, 220, 240, 0.5);
+      position: relative;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    /* main heading with glow animation */
+    .main-heading {
+      font-size: clamp(2.8rem, 15vw, 4.8rem);
+      font-weight: 700;
+      color: #6b2f5c;
+      text-shadow: 0 0 10px rgba(255, 120, 200, 0.5), 0 0 20px rgba(200, 100, 180, 0.3);
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+      animation: glowPulse 2.8s infinite alternate ease-in-out;
+      word-break: break-word;
+    }
+
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 8px rgba(235, 100, 180, 0.3), 0 0 18px rgba(200, 80, 170, 0.2); }
+      100% { text-shadow: 0 0 18px rgba(255, 140, 210, 0.8), 0 0 40px rgba(210, 100, 190, 0.5), 0 0 70px rgba(180, 70, 160, 0.3); }
+    }
+
+    .sub-text {
+      font-size: clamp(1.3rem, 5vw, 2.2rem);
+      font-weight: 600;
+      color: #5a3d4e;
+      margin: 0.5rem 0 0.8rem 0;
+      opacity: 0.9;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(200, 120, 170, 0.2);
+    }
+
+    .birthday-date {
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      font-weight: 600;
+      color: #7d4b6a;
+      background: rgba(255, 230, 245, 0.5);
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      margin: 0.6rem 0 0.2rem 0;
+      border: 1px solid rgba(255, 200, 220, 0.5);
+      box-shadow: 0 4px 12px rgba(200, 100, 150, 0.1);
+      letter-spacing: 1px;
+    }
+
+    .emoji-line {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      margin: 0.3rem 0 0.2rem 0;
+      opacity: 0.8;
+    }
+
+    /* subtle music hint */
+    .music-credit {
+      margin-top: 1.8rem;
+      font-size: 0.9rem;
+      color: #6b4b5e;
+      opacity: 0.5;
+      letter-spacing: 2px;
+      font-weight: 400;
+      border-top: 1px dashed rgba(180, 120, 150, 0.3);
+      padding-top: 1.2rem;
+    }
+
+    /* ---- confetti canvas (full screen, behind card) ---- */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 480px) {
+      .birthday-card {
+        padding: 2rem 1.2rem;
+        border-radius: 40px 12px 40px 12px;
+      }
+      .main-heading {
+        margin-bottom: 0.1rem;
+      }
+      .birthday-date {
+        padding: 0.2rem 1rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .birthday-card {
+        padding: 3.5rem 3rem;
+      }
+    }
+
+    /* audio player – hidden but functional */
+    #bg-music {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      opacity: 0.3;
+      z-index: 99;
+      cursor: pointer;
+      border-radius: 50%;
+      background: rgba(255, 220, 240, 0.4);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 200, 220, 0.5);
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #6b2f5c;
+    }
+    #bg-music:hover {
+      opacity: 0.8;
+    }
+    /* tiny icon inside */
+    #bg-music::after {
+      content: "♫";
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background music (autoplay, loop) placeholder -->
+  <audio id="bg-music" autoplay loop>
+    <!-- place holder – you can replace src with any valid audio file -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    <!-- fallback if mp3 not supported -->
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- tiny music toggle button (visual only, functional) -->
+  <div id="bg-music" title="toggle music" onclick="toggleMusic()"></div>
+
+  <!-- main birthday card -->
+  <div class="birthday-card">
+    <h1 class="main-heading">🎉 Happy Birthday Hasna 🎉</h1>
+    <div class="sub-text">✨ Wishing you a magical birthday filled with happiness ✨</div>
+    <div class="birthday-date">📅 Birthday Date:  <span style="font-weight:700;">July 6, 2026</span></div>
+    <div class="emoji-line">🌸 🎂 🎈 ✨ 💖</div>
+    <div class="music-credit">· with love ·</div>
+  </div>
+
+  <!-- confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    (function() {
+      // ---------- CONFETTI PARTICLES ----------
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      const MAX_PARTICLES = 110;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // colors: soft romantic palette
+      const colors = [
+        '#f9b0c2', '#f7c5d0', '#f5a0c0', '#e8a0d0', '#d9b0e0', 
+        '#f2c8d8', '#fad0d8', '#f0b8d0', '#eec0d8', '#f5c0d0',
+        '#ffb3c6', '#ffb7c5', '#f5a5b5', '#f0b0c8'
+      ];
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height - height * 0.2; // start above
+          this.size = Math.random() * 8 + 4; // 4–12px
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+          this.speedY = Math.random() * 2.2 + 1.2; // falling speed
+          this.speedX = (Math.random() - 0.5) * 0.8;
+          this.opacity = Math.random() * 0.7 + 0.3;
+          this.swing = Math.random() * 0.04 + 0.01;
+          this.phase = Math.random() * Math.PI * 2;
+        }
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX + Math.sin(this.phase) * this.swing;
+          this.phase += 0.02;
+          // if off screen bottom or sides, reset
+          if (this.y > height + 20 || this.x < -20 || this.x > width + 20) {
+            this.reset();
+            this.y = -10 - Math.random() * 30; // restart from top
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size * 0.5, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.globalAlpha = this.opacity * 0.9;
+          ctx.fill();
+          // tiny sparkle
+          ctx.shadowColor = '#ffb0c8';
+          ctx.shadowBlur = 8;
+          ctx.fill();
+          ctx.shadowBlur = 0; // reset
+          ctx.globalAlpha = 1.0;
+        }
+      }
+
+      function initParticles(count) {
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const p = new Particle();
+          p.y = Math.random() * height; // spread initially
+          particles.push(p);
+        }
+      }
+      initParticles(MAX_PARTICLES);
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      // optional: add extra particles on resize (keep count)
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        // adjust particle positions if needed
+        particles.forEach(p => {
+          if (p.x > width) p.x = width - 10;
+          if (p.y > height) p.y = height - 10;
+        });
+      });
+
+      // ---------- BACKGROUND MUSIC TOGGLE ----------
+      window.toggleMusic = function() {
+        const audio = document.getElementById('bg-music');
+        if (audio.paused) {
+          audio.play().catch(e => console.log('autoplay blocked, user interaction needed'));
+        } else {
+          audio.pause();
+        }
+      };
+
+      // attempt to play audio on first user tap (for autoplay policy)
+      document.addEventListener('click', function initAudio() {
+        const audio = document.getElementById('bg-music');
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        }
+        document.removeEventListener('click', initAudio);
+      }, { once: true });
+
+      // also try on touch
+      document.addEventListener('touchstart', function initAudioTouch() {
+        const audio = document.getElementById('bg-music');
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        }
+        document.removeEventListener('touchstart', initAudioTouch);
+      }, { once: true });
+
+      console.log('🎉 Happy Birthday Hasna! ✨');
+    })();
+  </script>
+
+  <!-- small extra style for audio toggle icon (just in case) -->
+  <style>
+    /* ensure audio toggle stays visible */
+    #bg-music {
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</body>
+</html>
